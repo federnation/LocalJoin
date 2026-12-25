@@ -1,0 +1,6 @@
+Required Notice: Copyright 2026 Privacy&Compliance OU (https://federnation.com).
+
+Privacy&Compliance OU publishes LocalJoin under the FederNation.com brand.
+LICENSE.md applies to the LocalJoin code owned by Privacy&Compliance OU.
+Third-party software and materials retain their own licenses and notices.
+Separate commercial licensing is available from info@federnation.com.

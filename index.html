@@ -1,0 +1,336 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LocalJoin · FederNation · RC143</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="architect.css"></head>
+<body><main>
+<header><div class="brand" role="img" aria-label="FederNation"><img class="flight-light" src="/flight-light.svg" alt="" width="200" height="48"><img class="flight-dark" src="/flight-dark.svg" alt="" width="200" height="48"></div><nav id="switch81" aria-label="Workspace"><button id="compute81" aria-pressed="true">Compute</button><button id="network81" aria-pressed="false" class="quiet">Network</button><button id="jobs81" class="quiet" aria-pressed="false">Jobs</button><button id="design81" class="quiet" aria-pressed="false">Architect</button><button id="security81" class="quiet" aria-pressed="false">Security</button><span id="current81"></span></nav><button id="help102" class="quiet" popovertarget="guide102" aria-label="Contextual help" >Help</button><button id="theme" class="quiet">Dark</button><button id="exit">Exit</button></header><aside id="guide102" popover aria-labelledby="topic102"><div class="top"><small>LOCALJOIN HELP</small><button class="quiet" popovertarget="guide102" popovertargetaction="hide" aria-label="Close help">Close</button></div><h2 id="topic102"></h2><p id="answer102"></p><p id="hint102"></p></aside>
+
+
+
+<div id="securityPane81" hidden>
+<section class="netHead"><div><small>UNIFIED SECURITY</small><h2 id="summary97" aria-live="polite"></h2>
+<div id="detail97"></div></div><div><button id="stop97">Disconnect all Cells</button><p>Locks sharing until restart</p></div></section>
+<div class="netGrid">
+<section><div class="top"><h3>Cell admission</h3><span class="tag" id="health100"></span></div><p id="reason100" role="status"></p><div id="checks100"></div><p>Peers sign their security status. Verify each identity before approving.</p><div class="top"><h3>Incoming permissions</h3><span class="tag" id="count97"></span></div>
+<p>Control who can send jobs or notes to this Cell. Quarantine blocks the sender’s signed identity for this session.</p>
+<div id="permissions97"></div>
+<div id="gatewayPanel99" hidden><h4>Protected sharing · Qwen2.5 0.5B</h4>
+<p id="gatewayStatus99" role="status"></p>
+<button id="prepare99">Prepare isolated worker</button>
+<p>Choose a shared project and enable Claudia first. After preparation, create an inference host card in Compute. Up to 2,048 input bytes per job. Notes are disabled. Stopping closes routes.</p></div>
+<h4>Automatic quarantine</h4>
+<p>Three invalid, duplicate, denied or excessive requests within a minute block the sender on this inference route. Previously delivered content cannot be recalled.</p>
+<label style="display:flex;align-items:center;gap:12px"><strong>ClamAV · model scanning</strong><input type="checkbox" role="switch" id="av104" class="av104" aria-describedby="scanHint97"></label>
+<p id="protection98"></p><b id="scanner97"></b>
+<div id="update98"></div><p id="scanHint97"></p>
+<p id="dualStatus99"></p><p id="scan102" role="status"></p>
+<p>Sharing accepts text only. Verify each participant before connecting.</p>
+</section>
+<section><div class="top"><h3>Session activity</h3><span class="tag" id="blocked97"></span></div>
+<p>Last 32 security events on this Cell. No message content or file paths.</p>
+<div id="events97"></div>
+<h4>Before you share</h4>
+<p>Confirm sender identities and share only necessary text. Claudia checks privacy. Treat generated commands, links and shared notes as untrusted. Review them before use.</p>
+<button class="quiet" id="net97">Review network</button>
+</section></div></div>
+<div id="jobsPane81" hidden>
+<section class="netHead"><div><small>WORKLOAD ORCHESTRATION</small><h2 id="summary96" aria-live="polite">Independent jobs</h2><div id="scope96"></div></div><progress id="progress96" aria-label="Finished jobs" value="0" max="1"></progress></section>
+<div class="netGrid">
+<section><div class="top"><h3>New batch</h3><button class="quiet" id="settings96">Compute settings</button></div>
+<p id="info96"></p><label for="prompts96">One prompt per line · up to 6 jobs · 2,048 bytes each</label>
+<textarea id="prompts96" rows="7" placeholder="Summarise the project goals…&#10;Draft an Italian headline…"></textarea>
+<label>Maximum simultaneous Cells <select id="limit96"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label>
+<p id="hint96"></p><button id="start96">Run batch</button>
+<p>One job at a time per Cell. Jobs share no chat history. Cancel stops waiting jobs. Sent jobs finish without automatic retries.</p></section>
+<section><div class="top"><h3>Queue</h3><button id="stop96" class="quiet" hidden>Cancel waiting</button></div>
+<div id="list96"></div><h4>Results in prompt order</h4>
+<textarea readonly id="results96" aria-label="Batch results" rows="8" placeholder="Completed answers appear here."></textarea>
+<div class="top"><button id="copy96" disabled>Copy results</button><button class="quiet" id="clear96" disabled>Clear batch</button></div>
+<p>Results stay in this project for the session. Clear the batch to start another.</p></section>
+</div></div>
+<div id="networkPane81" hidden>
+<section class="netHead"><div><small>LIVE NETWORK</small><h2 id="summary93"></h2><div id="status93"></div></div><button id="refresh93">Refresh routes</button></section>
+<div id="totals94" aria-label="Reporting Cells"></div>
+<div class="netGrid"><section><div class="top"><h3>Connections</h3><span class="tag" id="mode93"></span></div>
+<div id="sharing94" hidden><label><input id="allow94" type="checkbox"><b id="recipient94"></b></label><p>Share RAM, reserve, CPU, dedicated GPU memory and worker status for this route. Off stops new reports. Previous readings expire within 15 seconds of receipt. Basic routing checks continue.</p></div>
+<p class="muted93">Select a Cell to inspect its resources and access. Totals include this Cell and reporting targets only. Memory stays on each Cell.</p><details id="schedule95" open><summary>Last successful routing decision</summary><div id="winner95"></div><div class="muted93" id="reason95"></div></details><div id="map93"></div>
+<div id="empty93"><h3>Connect another Cell</h3><p>Choose a shared project in Compute, then open Cell invitations. Review the peer before approving any route.</p><button id="join93" class="quiet">Open Compute</button></div>
+<p class="muted93" id="note93"></p></section>
+<section id="inspector93" aria-label="Selected Cell" tabindex="-1"></section></div></div>
+<section id="architect81" hidden>
+<div class="top tools81"><h2>System design</h2><button id="undo81" class="quiet">Undo</button><button id="redo81" class="quiet">Redo</button><button id="save81">Save in session</button><button id="file81" class="quiet">Encrypted file…</button></div>
+<p id="status81" role="status"></p>
+<details id="assist82"><summary>Design with local AI</summary>
+<p>Enter one requirement. Only this text and a formatting instruction go to the selected local engine. The current diagram stays out of the prompt.</p>
+<textarea id="brief82" rows="2" maxlength="340" placeholder="Build a desktop notes app with a local search service and an SQLite database."></textarea>
+<div class="tools81"><select id="engine82" aria-label="Design engine"><option value="dee">Local DEE</option><option value="1234">Local API · 1234</option><option value="11434">Local API · 11434</option></select>
+<input id="model82" hidden maxlength="96" placeholder="Exact local model ID" aria-label="Local model ID">
+<button id="generate82">Propose design</button><button id="apply82" disabled class="quiet">Use proposal</button></div>
+<p role="status" id="response82"></p></details>
+<details id="handoff82"><summary>OpenSpec and MCP handoff</summary>
+<p>Review every component, mark it Accepted and record its requirement and rationale. The ZIP contains plain text. Anyone with the file can read the design.</p>
+<label>Change ID<input id="change82" maxlength="56" placeholder="add-local-search"></label>
+<textarea id="goal82" aria-label="Purpose" rows="2" maxlength="500" placeholder="Describe the purpose of this new capability in 50 or more characters."></textarea>
+<div class="tools81"><button id="preview82">Preview OpenSpec</button><button class="quiet" id="export82" disabled>Download ZIP</button></div>
+<p id="info82" role="status"></p><pre id="docs82"></pre>
+<p>Extract into a new folder. To connect a trusted MCP client, choose stdio and run <code>node mcp82.cjs /path/to/localjoin.json</code> from the LocalJoin folder. The client can read the entire snapshot.</p></details>
+<div class="layout81">
+<div><div class="tools81"><button id="add81">+ Component</button><button class="quiet" id="layout81">Arrange</button><button class="quiet" id="example81">Load example</button><span id="count81"></span></div>
+<div id="scroll81"><svg id="map81" xmlns="http://www.w3.org/2000/svg" width="720" height="436" aria-label="Component and dependency diagram"></svg></div>
+<p>Drag a component or select it and use the arrow keys. Arrows point from the caller to its dependency.</p>
+<details open><summary id="health81">Design checks</summary><div id="issues81"></div></details></div>
+<aside id="panel81"><h3>Component</h3>
+<p id="empty81">Add a component or load the example to start.</p>
+<div id="edit81" hidden>
+<label>Name<input id="name81" maxlength="40"></label>
+<label>Type<select id="kind81"><option>Client</option><option>Service</option><option>Storage</option><option>Model</option><option>Gateway</option><option>Worker</option></select></label>
+<label>Requirement<textarea id="req81" rows="2" maxlength="360"></textarea></label>
+<label>Decision and rationale<textarea id="why81" rows="3" maxlength="480"></textarea></label>
+<label>Status<select id="statusField81"><option>Proposed</option><option>Accepted</option><option>Rejected</option></select></label>
+<h3>Dependencies</h3><div id="links81"></div>
+<label>Connect to<select id="to81"></select></label>
+<label>Interface<input id="label81" maxlength="34" placeholder="e.g. HTTPS"></label>
+<div class="tools81"><button id="link81">Connect</button><button id="delete81" class="quiet">Delete component</button></div>
+</div></aside></div></section>
+<div id="computePane81">
+<section class="hero"><div><small>LOCAL INFERENCE</small><h2 id="phase">Starting…</h2><span id="engineName">Qwen4-35B-A3B · Dynamic Engram Engine</span></div>
+<div class="product84"><div class="identity"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40"><path fill="none" stroke="currentColor" stroke-width="4" d="M20 7 6 31H34Z"/><g fill="currentColor" stroke="var(--bg)" stroke-width="2"><circle cx="20" cy="7" r="7"/><circle cx="7" cy="31" r="7"/><circle cx="33" cy="31" r="7"/></g></svg><div><h1><span>LocalJoin</span><svg aria-hidden="true" viewBox="0 -820 4261 1050" fill="currentColor"><path transform="translate(0 0)" d="M497.0703125,0L80.078125,0 80.078125,-700.1953125 237.79296875,-700.1953125 237.79296875,-127.9296875 497.0703125,-127.9296875z"/><path transform="translate(499 0)" d="M303.22265625,12.20703125C219.88931274414062,12.20703125 154.3782501220703,-11.149088859558105 106.689453125,-57.861328125 59.000648498535156,-104.57356262207031 35.15625,-167.96875 35.15625,-248.046875 35.15625,-330.7291564941406 59.895835876464844,-395.4264221191406 110.375,-442.138671875 158.85415649414062,-488.85089111328125 225.74868774414062,-512.20703125 310.05859375,-512.20703125 393.06640625,-512.20703125 458.1705627441406,-488.85089111328125 505.37109375,-442.138671875 552.5715942382812,-395.4264221191406 576.171875,-333.6588439941406 576.171875,-256.8359375 576.171875,-173.828125 551.8391723632812,-110.23567199707031 503.173828125,-60.05859375 454.5084533691406,-11.881510734558105 387.8580627441406,12.20703125 303.22265625,12.20703125z M307.12890625,-394.04296875C270.6705627441406,-394.0429382324219 242.35025024414062,-381.5103759765625 222.16796875,-356.4453125 201.9856719970703,-331.38018798828125 191.89453125,-295.8984375 191.89453125,-250 191.89453125,-153.97134399414062 230.63150024414062,-105.95703125 308.10546875,-105.95703125 381.9986572265625,-105.95703125 418.9452819824219,-155.2734375 418.9453125,-253.90625 418.9452819824219,-347.3306884765625 381.67315673828125,-394.0429382324219 307.12890625,-394.04296875z"/><path transform="translate(1098 0)" d="M443.84765625,-18.06640625C409.01690673828125,2.115884780883789 358.72393798828125,12.20703125 292.96875,12.20703125 216.1458282470703,12.20703125 153.97134399414062,-11.067709922790527 106.4453125,-57.6171875 58.919273376464844,-104.16665649414062 35.15625,-164.22525024414062 35.15625,-237.79296875 35.15625,-322.75390625 60.628257751464844,-389.72979736328125 111.572265625,-438.720703125 162.51626586914062,-487.7115783691406 230.63150024414062,-512.20703125 315.91796875,-512.20703125 374.83721923828125,-512.20703125 417.4804382324219,-504.39453125 443.84765625,-488.76953125L443.84765625,-357.91015625C411.6210632324219,-381.9986572265625 375.6510009765625,-394.0429382324219 335.9375,-394.04296875 291.6666564941406,-394.0429382324219 256.591796875,-381.1034851074219 230.712890625,-355.224609375 204.833984375,-329.345703125 191.89453125,-293.6197814941406 191.89453125,-248.046875 191.89453125,-203.77603149414062 204.26431274414062,-169.0266876220703 229.00390625,-143.798828125 253.7434844970703,-118.57096099853516 287.7604064941406,-105.95703125 331.0546875,-105.95703125 369.46612548828125,-105.95703125 407.06378173828125,-118.00129699707031 443.84765625,-142.08984375z"/><path transform="translate(1566 0)" d="M480.95703125,0L334.9609375,0 334.9609375,-71.77734375 333.0078125,-71.77734375C299.4791564941406,-15.787760734558105 249.83721923828125,12.20703125 184.08203125,12.20703125 135.5794219970703,12.20703125 97.41210174560547,-1.546224594116211 69.580078125,-29.052734375 41.748046875,-56.559242248535156 27.832029342651367,-93.26171875 27.83203125,-139.16015625 27.832029342651367,-236.1653594970703 85.28646087646484,-292.1549377441406 200.1953125,-307.12890625L335.9375,-325.1953125C335.9375,-379.8827819824219 306.3150939941406,-407.2265319824219 247.0703125,-407.2265625 187.5,-407.2265319824219 130.859375,-389.48565673828125 77.1484375,-354.00390625L77.1484375,-470.21484375C98.6328125,-481.28253173828125 128.0110626220703,-491.04815673828125 165.283203125,-499.51171875 202.55532836914062,-507.9752502441406 236.49087524414062,-512.20703125 267.08984375,-512.20703125 409.66796875,-512.20703125 480.95703125,-441.0807189941406 480.95703125,-298.828125z M335.9375,-203.125L335.9375,-236.81640625 245.1171875,-225.09765625C194.98696899414062,-218.58721923828125 169.921875,-195.96353149414062 169.921875,-157.2265625 169.921875,-139.6484375 176.025390625,-125.244140625 188.232421875,-114.013671875 200.43943786621094,-102.783203125 216.95962524414062,-97.16796875 237.79296875,-97.16796875 266.7643127441406,-97.16796875 290.36456298828125,-110.177734375 308.59375,-127.197265625 326.8229064941406,-147.216796875 335.9375,-172.52603149414062 335.9375,-203.125z"/><path transform="translate(2092 0)" d="M219.23828125,0L64.94140625,0 64.94140625,-740.234375 219.23828125,-740.234375z"/><path transform="translate(2364 0)" d="M372.0703125,-277.83203125C372.0703125,-184.08203125 350.341796875,-112.3046875 306.884765625,-62.5 263.427734375,-12.695313453674316 200.52081298828125,12.20703125 118.1640625,12.20703125 81.38020324707031,12.20703125 47.363277435302734,5.859374523162842 16.11328125,-6.8359375L16.11328125,-154.78515625C43.131507873535156,-134.27734375 73.40494537353516,-124.0234375 106.93359375,-124.0234375 178.87368774414062,-124.0234375 214.84375,-177.40884399414062 214.84375,-284.1796875L214.84375,-700.1953125 372.0703125,-700.1953125z"/><path transform="translate(2797 0)" d="M303.22265625,12.20703125C219.88931274414062,12.20703125 154.3782501220703,-11.149088859558105 106.689453125,-57.861328125 59.000648498535156,-104.57356262207031 35.15625,-167.96875 35.15625,-248.046875 35.15625,-330.7291564941406 59.895835876464844,-395.4264221191406 110.375,-442.138671875 158.85415649414062,-488.85089111328125 225.74868774414062,-512.20703125 310.05859375,-512.20703125 393.06640625,-512.20703125 458.1705627441406,-488.85089111328125 505.37109375,-442.138671875 552.5715942382812,-395.4264221191406 576.171875,-333.6588439941406 576.171875,-256.8359375 576.171875,-173.828125 551.8391723632812,-110.23567199707031 503.173828125,-60.05859375 454.5084533691406,-11.881510734558105 387.8580627441406,12.20703125 303.22265625,12.20703125z M307.12890625,-394.04296875C270.6705627441406,-394.0429382324219 242.35025024414062,-381.5103759765625 222.16796875,-356.4453125 201.9856719970703,-331.38018798828125 191.89453125,-295.8984375 191.89453125,-250 191.89453125,-153.97134399414062 230.63150024414062,-105.95703125 308.10546875,-105.95703125 381.9986572265625,-105.95703125 418.9452819824219,-155.2734375 418.9453125,-253.90625 418.9452819824219,-347.3306884765625 381.67315673828125,-394.0429382324219 307.12890625,-394.04296875z"/><path transform="translate(3396 0)" d="M143.06640625,-579.1015625C117.02473449707031,-579.1015625 95.70311737060547,-586.8326416015625 79.1015625,-602.294921875 62.499996185302734,-617.7571411132812 54.199214935302734,-636.71875 54.19921875,-659.1796875 54.199214935302734,-682.2916259765625 62.499996185302734,-701.171875 79.1015625,-715.8203125 95.70311737060547,-730.46875 117.02473449707031,-737.79296875 143.06640625,-737.79296875 169.43359375,-737.79296875 190.83657836914062,-730.46875 207.275390625,-715.8203125 223.7141876220703,-701.171875 231.93359375,-682.2916259765625 231.93359375,-659.1796875 231.93359375,-635.7421875 223.7141876220703,-616.5364379882812 207.275390625,-601.5625 190.83657836914062,-586.5885009765625 169.43359375,-579.1015625 143.06640625,-579.1015625z M219.23828125,0L64.94140625,0 64.94140625,-500 219.23828125,-500z"/><path transform="translate(3668 0)" d="M547.8515625,0L394.04296875,0 394.04296875,-277.83203125C394.0429382324219,-355.30596923828125 366.3736572265625,-394.0429382324219 311.03515625,-394.04296875 284.3424377441406,-394.0429382324219 262.3697814941406,-383.7890319824219 245.1171875,-363.28125 227.8645782470703,-342.7734375 219.23828125,-316.73175048828125 219.23828125,-285.15625L219.23828125,0 64.94140625,0 64.94140625,-500 219.23828125,-500 219.23828125,-420.8984375 221.19140625,-420.8984375C257.9752502441406,-481.77081298828125 311.5234375,-512.20703125 381.8359375,-512.20703125 492.51300048828125,-512.20703125 547.8515625,-443.5221252441406 547.8515625,-306.15234375z"/></svg></h1></div></div><div class="message88"><strong class="motto88">Local AI for Everyone.</strong><div class="badges88"><b class="tag">RC143</b><b id="tier" class="tag" role="status" data-tier="Core" title="Core · 1 to 3 | Pod · up to 6 | Cluster · up to 9">Core · 1 Cell</b></div><strong class="claim88">Unity is strength: Join the FederNation</strong></div></div><div class="meters"><label>CPU <meter id="load" max="100"></meter><span id="cpu"></span></label><label title="System-wide GPU activity. Windows shows the busiest engine across all adapters."><span>GPU</span><meter id="gpuMeter102" max="100" aria-label="System GPU activity"></meter><span id="gpuValue102">—</span></label><div id="ram"></div></div></section>
+<div class="grid"><div><section><div class="top"><h3>Cells &amp; routes</h3><button class="quiet" id="probe">Refresh</button></div>
+<label>Project<select id="project"></select></label><button class="quiet" id="project832">Project tools &amp; files</button>
+<details><summary>New project</summary>
+<input id="projectName" maxlength="40" placeholder="Project name" aria-label="Project name">
+<label>Access<select id="access"><option>Private</option><option>Shared</option></select></label>
+<p>Private projects stay on this computer. Use the same non-sensitive shared name on each Cell. Switching closes routes. Download an encrypted file to keep your work.</p>
+<button id="createProject">Open project</button></details>
+<div id="modes"><button>Local</button><button data-mode="Cluster">Remote</button><button>Automatic</button></div>
+<div id="federation80" hidden>
+<div class="top"><h3>Federation</h3><b id="groupCount"></b></div>
+<p id="groupStatus"></p>
+<label>Destination<select id="group80"></select></label>
+<p>Choose one gateway to restrict delivery. If it is offline, the request stops. All clusters allows preflight selection across approved routes.</p>
+<button class="quiet" id="drop80" disabled>Disconnect selected cluster</button></div>
+<p>Up to 4 approved routes · 9 Cells</p><p id="hint"></p><div id="nodes"></div><div id="held84" hidden><p id="reserved84"></p><button class="quiet" id="release84">Release unused ports</button></div><p id="hosting"></p>
+<details id="invitations"><summary>Cell invitations</summary>
+<p>Verify another Cell for this session. This grants no access to messages, routes or models.</p>
+<strong>Your session fingerprint</strong><pre id="mine"></pre>
+<p>Receiving an invite? Send your card first. Invitations expire within 10 minutes of card creation.</p>
+<button id="newCard">Create my card</button>
+<p>Paste a card to invite, an invitation to accept, a signed acceptance to finish, or a revocation to apply. Compare fingerprints by phone before confirming.</p>
+<textarea id="incoming" maxlength="2048" aria-label="Incoming Cell code" placeholder="Paste a Cell code here"></textarea>
+<button id="reviewTeam">Review code</button>
+<div id="outgoing" hidden><p id="teamMessage"></p><textarea id="code" readonly aria-label="Outgoing Cell code"></textarea><button id="copyTeam">Copy code</button> <button id="saveQr" class="quiet">Save QR image</button><canvas id="qr" aria-label="Outgoing Team QR code"></canvas><p>Share the PNG or text privately. Scan as text and paste the full code into Review code. No camera access required here.</p></div>
+<p id="teamNote" role="status"></p><pre id="pairs"></pre>
+<button id="resetTeam" class="quiet">Reset Cell identity</button></details>
+<details id="setup"><summary>Share a model across Cells</summary>
+<p>Choose the same profile on each computer. Changing profile revokes all current routes.</p>
+<label>Profile<select id="profile"><option>Home</option><option>Office</option><option value="Team">Core</option></select></label>
+<p>RC143 reserves a port on the receiving Cell when you create a card. Pending ports reject traffic until approval. Use fresh RC143 cards on all Cells.</p><p>1. Pair all three Cells with each other. Select your role and private address. Share your signed card with both partners. Cards include the project name and expire after one hour.</p>
+<label>My role<select id="role"><option value="origin">A · Sender</option><option value="relay">B · Relay</option><option value="target">C · Inference host</option></select></label>
+<div id="gateway80" hidden><label>Cluster name<input id="name80" maxlength="32" value="Cluster"></label>
+<label>Worker slot<select id="lane80"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+<p>Keep the same gateway and name. Assign a different slot to each worker. Pair each trio individually.</p></div>
+<div id="quota" hidden><label>Offer model<input id="offer" readonly maxlength="96" placeholder="Blank for local DEE"></label>
+<p>Share isolated DEE or prepare the protected Qwen2.5 worker in Security. External API models are local only.</p><label>Maximum jobs<input id="limit" type="number" min="1" max="20" value="3"></label>
+<label><input id="allowNotes" type="checkbox"> Accept screened project notes</label><p>One note or inference uses one job. One request runs at a time.</p></div>
+<label>This computer<select id="host"></select></label><button id="make">Copy signed card</button>
+<textarea id="own" readonly placeholder="Your session card"></textarea>
+<p>2. Paste the same three cards in order on all computers. The relay can see traffic volume and timing. The destination can read screened messages.</p>
+
+<textarea id="a" placeholder="A · Sender card"></textarea><textarea id="b" placeholder="B · Relay card"></textarea><textarea id="c" placeholder="C · Destination card"></textarea>
+<p>3. Compare all fingerprints with the owners before approving. Only share a trusted network. B and C listen on the selected address until revoked or closed.</p>
+<button id="approve">Review route</button></details>
+<button id="forget" class="quiet">Revoke all routes</button></section>
+<section><div class="top"><h3>Claudia privacy</h3><b id="privacy">Off</b></div>
+<p>Private routes require Claudia at both endpoints. All permissions expire when the session ends.</p><p id="refusal"></p><p>Required on A and C. A synthetic email must pass redaction before remote use. Local chat stays independent. EXP06 needs 20 GiB free before startup and stops after 12 minutes.</p>
+<select id="guard"><option value="isolated">External Claudia · unavailable in this source preview</option><option value="localhost">Trusted local API</option></select> <button id="enable">Enable</button></section>
+</div><div><section id="library83"><div class="top"><h3>Model Manager</h3><span class="tag">Local · GGUF</span></div><details id="tria106"><summary>TRIA · Local completion <small>RC143</small></summary>
+<div class="top"><h4>Nemotron 30B</h4><label class="remember114" title="Prefer available Windows performance cores for TRIA. Uncheck to leave placement to the OS."><input type="checkbox" id="hybrid125" checked> Prefer P-cores</label><label class="remember114" title="Both matrix modes accelerate prompt query and output projections and share weights across pairs of positions and overlap GPU transfers with CPU rows and verification. Auto matrices times CPU and Radeon for each projection type. Fixed matrices uses the Radeon whenever available. Both require about 288 MiB extra VRAM. Remember turns keeps expert weights available for matching follow-ups. Clear memory resets reuse. Prompt batches can offload up to two reused routed experts per layer with 137 MiB additional capacity. Eligible attention tiles keep scores and softmax on the GPU. Use Radeon shared experts with adaptive CPU/GPU attention from 512 positions depending on batch size and measured time. Allow 105 MiB extra VRAM, or use Radeon vocabulary scoring. Load prepares the shared expert cache. Generate reuses it until you switch modes or unload.">Compute <select id="assist127" aria-label="TRIA compute mode"><option value="cpu">CPU only</option><option value="expert">Radeon adaptive</option><option value="matrix">Auto matrices</option><option value="fixed">Fixed matrices</option><option value="head">Radeon scoring</option></select></label><strong id="resident112">Unloaded</strong></div>
+<p>4,096 tokens shared by input, memory and reply · Adaptive CPU batches · 1–8</p>
+<div class="row83"><label for="threads114">CPU threads</label><select id="threads114" title="Auto adjusts during prompts and replies as CPU load changes. Resources sets the maximum. Choose a number for fixed threads."><option value="auto" selected>Auto</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
+<label class="remember114"><input type="checkbox" id="memory114"> Remember turns</label><button id="clear114">Clear memory</button></div>
+<small id="turns114">Fresh context · Memory off</small>
+<textarea id="prompt112" rows="3" maxlength="24576" aria-label="TRIA completion prompt" placeholder="Start a sentence…"></textarea>
+<div class="row83"><label for="limit112">Output tokens</label><select id="limit112"><option>1</option><option>2</option><option selected>4</option><option>8</option><option>16</option><option>32</option><option>64</option><option>128</option><option>256</option></select>
+<label for="predict120">Prediction</label><select id="predict120" title="Auto waits for two matching examples. Eager tries a single match. TRIA verifies every guess. Allow 96 MiB for rollback."><option value="auto" selected>Auto</option><option value="eager">Eager</option><option value="off">Off</option></select><button id="count112">Count tokens</button></div>
+<div class="row83"><label class="remember114" title="Optional. Unload before changing. Uses 137 MiB when supported and memory permits. Speed gains vary by workload."><input type="checkbox" id="weight119"> Expert cache (+137 MiB)</label><button id="generate112" class="primary">Generate</button><button id="load112">Load model</button><button id="unload112" hidden>Unload</button><button id="cancel112" hidden>Cancel</button></div>
+<p id="result112" role="status">Generate and Count load the 8.82 GiB model if needed.</p>
+<p id="completion112" aria-live="polite"></p>
+<details id="history114" hidden><summary>Conversation in memory</summary><div id="transcript114" tabindex="0"></div></details>
+<details><summary>RC106 · Synthetic benchmark</summary>
+<div class="bench106"><small>this computer · SYNTHETIC LAYER · LOWER IS FASTER</small>
+<h4>Time per gated block</h4>
+<div class="pair106"><div>Windows · 2 threads<strong>0.716 ms</strong><small>AVX2</small></div><div>Debian · 5 threads<strong>0.231 ms</strong><small>AVX2 · WSL2</small></div></div>
+<p>Portable bests were 1.311 ms on Windows and 0.902 ms on Debian. Each run selects its own thread count.</p>
+<details><summary>Thread sweep and precision</summary>
+<table><thead><tr><th>Threads</th><th>Windows</th><th>Debian</th></tr></thead><tbody><tr><td>1</td><td>0.754 ms</td><td>1.170 ms</td></tr><tr><td>2</td><td>0.716 ms</td><td>0.372 ms</td></tr><tr><td>3</td><td>1.003 ms</td><td>0.301 ms</td></tr><tr><td>4</td><td>0.995 ms</td><td>0.266 ms</td></tr><tr><td>5</td><td>1.003 ms</td><td>0.231 ms</td></tr><tr><td>6</td><td>1.026 ms</td><td>0.398 ms</td></tr><tr><td>7</td><td>0.876 ms</td><td>1.670 ms</td></tr><tr><td>8</td><td>0.882 ms</td><td>4.573 ms</td></tr></tbody></table>
+<p>Seven batches of six passes. The packed block uses 8.05 MiB of weights, scales and scratch. Maximum relative L2 error was 1.12% across three test vectors.</p></details>
+<details><summary>Engine capabilities and rerun</summary>
+<p>TRIA uses separate recurrent and attention memory for each completion. Chat generation still uses the separate providers.</p>
+<p>Legacy CPU provider · Nemotron · RC104 recorded peak decode of 9.41 tokens/s on Windows and 21.87 on Debian. DEE · Qwen4 remains separate and was not timed here. Layer times cannot predict tokens/s.</p>
+<p>To repeat this offline test, open Run TRIA.cmd on Windows or run ./tria-linux on Linux. Results here are a saved snapshot.</p></details>
+</div></details></details><details id="lutBox104"><summary>Legacy CPU provider · Nemotron 30B</summary>
+<p id="lutInfo104">Windows Preview · Debian WSL2 required</p>
+<label>Runtime<select id="runtime104"><option value="wsl">Debian WSL2</option><option value="windows">Windows native</option></select></label><label>CPU threads<select id="threads104"><option>2</option><option>3</option><option selected>4</option><option>6</option><option>8</option></select></label>
+<label>Output tokens<select id="limit104"><option>32</option><option selected>64</option><option>128</option><option>256</option></select></label>
+<textarea id="prompt104" rows="3" maxlength="4096" aria-label="Private Legacy CPU provider prompt" placeholder="Ask Nemotron locally…"></textarea>
+<div class="row83"><button id="run104">Run Legacy CPU provider</button><button id="stop104" hidden>Stop</button></div>
+<p role="status" id="status104"></p><pre id="reply104" tabindex="0" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:14rem;overflow:auto"></pre></details>
+<label id="compute103">Acceleration<select id="device103"><option value="auto">Auto · prefer Radeon</option><option value="vulkan">Vulkan · best fit</option><option value="hybrid">Hybrid · up to 16 layers</option><option value="cpu">CPU</option></select></label>
+<div class="row83"><button id="open83">Import models</button><button id="hf83" class="quiet">Hugging Face download</button></div>
+<div class="ctx832"><label for="slider832">GGUF context</label><input id="slider832" aria-label="GGUF context length" type="range" min="2048" max="8192" step="2048" value="8192"><strong id="tokens832"></strong><button id="reload832" hidden>Reload</button></div><div id="active832"></div><small id="trust102">SHA-256 verification required</small><div id="installed83"></div><div class="row83"><p role="status" id="managed83"></p><button class="quiet" id="cancel101" hidden>Cancel</button></div>
+<div id="transfer83" hidden><div class="row83"><b id="summary83"></b><button id="pause83">Pause</button><button id="resume83">Resume</button></div><progress id="progress83" max="100" value="0" aria-label="Download progress"></progress></div>
+</section>
+<section id="modal83" aria-labelledby="title83">
+<div class="top"><h3 id="title83">Models</h3><button class="quiet" id="close83">Back</button></div>
+<div id="local83"><p>Select multiple files or paste one path per line. Each file stays in place. Reviewed files only.</p>
+<div class="row83"><textarea rows="4" id="path83" aria-label="Local GGUF paths" placeholder="One absolute .gguf path per line"></textarea><button class="quiet" id="browse83">Browse files…</button></div>
+<button class="quiet" id="existing83">Use existing Qwen2.5</button>
+<button id="register83">Verify &amp; import</button>
+<pre id="report832" role="status"></pre><button id="cancel83" hidden>Cancel</button></div>
+<div id="online83"><div class="row83"><input id="term85" aria-label="Filter reviewed files" placeholder="Model or quantization" maxlength="64" autocomplete="off"><button id="clear85" class="quiet">All files</button></div>
+<p id="count85" role="status"></p>
+<div id="match85">
+<select aria-label="Reviewed Hugging Face model" id="choice83"></select>
+<p id="spec83"></p><div id="fitNote87"></div><button id="alternative87" class="quiet" hidden></button>
+<p id="risk104" role="note" style="border-inline-start:3px solid currentColor;padding-inline-start:.7em"></p><div class="row83"><button id="check83">Check compatibility</button><button id="download83" aria-describedby="risk104 spec83" disabled>Download</button></div>
+<p id="checkStatus83" role="status"></p>
+<details><summary>Source &amp; integrity</summary><p id="evidence83"></p></details></div><p id="paused85"></p><div class="hub85"><button class="quiet" id="search85">Search Hugging Face</button><p>Filtering is offline. Search sends the typed name. Checking a file requests its metadata and header. Hugging Face sees your IP.</p><div id="results85" role="status"></div></div></div>
+<p id="root83"></p></section><section><h3>Ask a model</h3>
+<details id="localApi"><summary>Connect a trusted local API</summary>
+<p>Choose a trusted offline server on this Cell. It sees the original prompt and controls its own logs. No automatic downloads. On a 16 GB Mac, try Qwen2.5 1.5B Instruct or 0.5B Instruct.</p>
+<label>Local server<select id="apiPort"><option value="11434">Ollama · 11434</option><option value="1234">Local API · 1234</option></select></label>
+<button id="detect">Find models</button> <button id="sample" class="quiet">Sample question</button>
+<p id="serverStatus" role="status"></p></details><label id="default83">Model<select id="selected"></select></label><div hidden id="limit83"><span>Output tokens <small id="suggest103"></small></span><select id="max83" aria-label="Output tokens"><option>64</option><option selected>256</option><option>512</option><option>1024</option></select></div><textarea aria-label="Prompt" id="prompt" placeholder="Write a message…" rows="5"></textarea><div class="top"><span id="bytes">0 / 2,048 bytes</span><button id="stop102" class="quiet" hidden>Stop</button><button id="send">Send locally</button></div>
+<p id="meta">Fresh session for each request. No saved chat.</p><div class="top" id="answerBar102" hidden><h3>Answer</h3><button hidden id="continue103">Continue</button><button class="quiet" id="copy102">Copy answer</button></div><pre id="answer" tabindex="0" aria-label="Model answer" aria-live="polite"></pre></section>
+</div><div id="right83"><section id="about832"><small>FEDERNATION</small><h3>About LocalJoin</h3><p>Local AI for Everyone.</p><dl><dt>Version</dt><dd>RC143 Preview</dd><dt>Library</dt><dd id="total832">Checking…</dd><dt>Local runtime</dt><dd>llama.cpp b13665</dd></dl><h4>LocalJoin licensing</h4>
+<p id="terms91">LocalJoin code owned by Privacy&amp;Compliance OU is available under PolyForm Noncommercial 1.0.0. Separate commercial licensing is available from FederNation.com. Third-party components retain their own terms.</p>
+<details><summary>Planned terms for LocalJoin</summary>
+<p><b>Noncommercial use.</b> The proposed PolyForm Noncommercial 1.0.0 license would cover personal study and hobby projects without an anticipated commercial application.</p>
+<p><b>Commercial use.</b> The proposal is a separate paid license based on the number of Cells in a group. Pricing and final terms are pending. The membership badge only shows connections.</p></details>
+<h4>Third-party licenses</h4><details><summary>LUTCore · AGPL-3.0-or-later</summary><p>Separate CPU engine by Marcin Titkin. The local installation includes source and license in LocalJoin-Models/LUTCore. Nemotron weights have separate terms.</p></details><p>These terms apply to the named components only.</p><details><summary>llama.cpp · MIT</summary><p>You may use, modify and sell this component. Keep the copyright and permission notices when sharing copies or substantial portions. No warranty is provided.</p><pre>MIT License
+
+Copyright (c) 2023-2026 The ggml authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details><details><summary>QR Code · MIT</summary><p>You may use, modify and sell this component. Keep the copyright and permission notices when sharing copies or substantial portions. No warranty is provided.</p><pre>QRCode for JavaScript, vendored from Debian qrcode-terminal/vendor/QRCode.
+Local change: prefixed filenames and adjusted module paths for the flat release directory.
+
+Copyright (c) 2009 Kazuhiko Arase
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details><details><summary>Qwen and SmolLM2 · Apache 2.0</summary><p>For reviewed files under Apache 2.0, commercial use and modification are permitted. When redistributing, include the license, mark changed files and preserve applicable notices, including relevant NOTICE credits. Check the exact model revision in Models. Other weights and external services may have different terms.</p></details><button id="tools832" class="quiet">Project tools</button></section><div class="row83" id="tabs83"></div><section><div class="top"><h3>Cell qualification</h3><b id="qTier"></b></div>
+<p id="restored79" role="status"></p><p id="qDetails"></p><details id="splitLab"><summary>Two-Cell Qwen2.5 test</summary>
+<p>Windows and Debian WSL2 share one physical host. Automatic measures both Cells and runs one route. Compare both checks generated tokens against Windows. Only fixed synthetic questions are used.</p>
+<label>Execution<select id="exec76"><option value="auto">Automatic</option><option value="compare">Compare both</option></select></label>
+<label>Sample<select id="sample76"><option value="0">2 + 3</option><option value="1">7 + 4</option></select></label>
+<button id="run76">Run Core test</button><p id="phase76" role="status"></p><pre id="result76"></pre></details>
+<details id="lan77"><summary>Windows + Linux · encrypted Qwen2.5 trial</summary>
+<p>Both sides compare a code that includes the Linux listening port. Use two trusted RC143 desktops in Local mode. Only the two sample questions are offered. The Linux Cell receives intermediate model data. Keep project files private.</p>
+<label>My address<select id="ip77"></select></label><button id="make77">Create 5-minute card</button>
+<label>My card<textarea id="own77" readonly rows="2"></textarea></label>
+<label>Other Cell’s card<textarea id="peer77" maxlength="4096" rows="2"></textarea></label>
+<button id="review77">Compare codes</button><p id="code77"></p>
+<p>Verify the same code on both screens. Start Linux first, then Windows. Each Cell allows calibration and up to 1 GiB and two threads for its split. Automatic can choose Windows alone.</p>
+<label id="method77">Execution<select id="exec77"><option value="auto">Automatic</option><option value="compare">Compare both</option></select></label>
+<label id="ask77">Sample<select id="question77"><option value="0">2 + 3</option><option value="1">7 + 4</option></select></label>
+<button id="start77" disabled>Start</button> <button id="stop77" disabled>Stop</button>
+<p id="progress77" role="status"></p><pre id="answer77"></pre></details></section>
+<section><div class="top"><h3>PACT · Resource sharing</h3><b id="pPhase">Idle</b></div>
+<p id="pMemory"></p><p id="pReason" role="status"></p>
+<details id="pledges"><summary>Plan a workload switch</summary>
+<p>Choose a maximum contribution. Your numbers are shared with the owner and included in the plan shown to the Core. No job is interrupted. Without a Core this is a one-Cell rehearsal.</p>
+<label>Memory (MiB)<input id="pMib" type="number" min="256" max="1048576" value="2048"></label>
+<label>CPU threads<input id="pThreads" type="number" min="1" max="4" value="1"></label>
+<button id="pledge">Pledge capacity</button>
+<pre id="pPeers"></pre>
+<div id="pOwner"><label>Planning target<select id="pModel"><option>Synthetic</option><option>Qwen2.5</option><option>Qwen4</option><option>DeepSeek</option></select></label>
+<label>Total MiB<input id="pRequired" type="number" min="256" value="1024"></label>
+<label>Layer groups<input id="pLayers" type="number" min="1" max="4096" value="24"></label>
+<label>Lease (seconds)<input id="pSeconds" type="number" min="30" max="900" value="180"></label>
+<button id="propose">Propose plan</button>
+<p>For automatic negotiation, match the target, total MiB, groups and lease on every Cell. Set your own memory and thread ceilings. Offers adjust for up to two minutes. A match authorizes one reservation and pauses new work until release or expiry.</p>
+<button id="auto79">Negotiate once</button></div>
+<pre id="pPlan"></pre><p>Manual plans require approval on each Cell. Automatic plans use the limits confirmed by each participant. New inference pauses after agreement. PACT waits for current requests to finish and checks capacity again. This panel plans only. Use the separate Qwen2.5 test for split execution.</p>
+<button id="pApprove">Approve switch</button> <button class="quiet" id="pRelease">Withdraw / release</button>
+</details></section>
+<section id="core" hidden><div class="top"><h3>Core workspace</h3><b id="sync"></b></div>
+<details id="join"><summary>Connect up to three Cells</summary>
+<p>The owner reserves a free port per guest slot. Pair the owner with each guest using Cell invitations. Enable Claudia on each computer and use the same shared project name. The owner selects a separate slot for each guest.</p>
+<label>Network<select id="coreHost"></select></label>
+<label>My role<select id="coreRole"><option value="owner">Owner</option><option value="editor">Editor</option><option value="viewer">Viewer</option></select></label>
+<label>Guest slot<select id="slot"><option>1</option><option>2</option></select></label>
+<button id="makeCore">Create workspace card</button>
+<textarea id="myCore" readonly placeholder="Send this signed card to the other Cell"></textarea>
+<p>Paste both cards in order on both computers. Compare fingerprints and roles. The owner approves first. Guests see the latest published revision.</p>
+<textarea id="ownerCard" placeholder="Owner card"></textarea><textarea id="guestCard" placeholder="Guest card"></textarea>
+<button id="joinCore">Review connection</button></details>
+<div id="board" hidden><p>Only published text syncs. Editors publish and viewers read. The last 20 observed revisions stay in memory until disconnect. Copy important text to your local notebook before leaving.</p>
+<select aria-label="Revision history" id="revisions"></select><pre id="published"></pre>
+<button id="useRevision" class="quiet">Copy revision to draft</button>
+<textarea id="draft" rows="4" placeholder="Draft a shared revision"></textarea>
+<p id="conflict" role="status"></p><button id="merge" hidden>Keep draft against latest</button>
+<button id="publish">Review and publish</button>
+<button id="disconnect" class="quiet">Disconnect</button></div></section>
+<section><h3>Project tools</h3>
+<textarea aria-label="Project notes" id="notes" rows="3" placeholder="Notes stay local until explicitly sent."></textarea>
+<button id="saveNote">Save in session</button> <button class="quiet" id="useNote">Use as prompt</button>
+<div id="handoffs" hidden><p>In Remote mode, send the saved note to one approved host. Both endpoints must screen it.</p><select id="recipient" aria-label="Recipient"></select> <button id="handoff">Review note</button></div>
+<pre id="inbox"></pre>
+<details id="files"><summary>Encrypted project files</summary>
+<p>Keep the architecture, current notebook and last answer. Prompts, incoming notes and permissions are excluded. Copy any incoming text you want to keep into the notebook first.</p>
+<label>Passphrase<input type="password" id="pass" autocomplete="off" placeholder="12+ characters" maxlength="256"></label>
+<label>Repeat to save<input type="password" id="repeat" autocomplete="off" maxlength="256"></label>
+<p>Keep your passphrase safe. It cannot be recovered.</p>
+<button id="download">Download encrypted file</button>
+<p>To reopen, enter the passphrase above and choose a .slp file. Existing projects are preserved. Routes close and Local mode resumes.</p>
+<input type="file" id="importFile" accept=".slp" aria-label="Encrypted project file">
+<button id="restore">Open file</button><p id="fileStatus" role="status"></p></details></section>
+<section><h3>Local resources</h3><label>DEE device<select id="device"></select></label><p id="adaptive90"></p><p id="cuda84">CUDA unavailable · This DEE build supports CPU and Intel or AMD Vulkan. A paired Cell uses its own backend. The localhost API can use a separate CUDA server on an NVIDIA host.</p><label>CPU threads<select id="threads"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></label>
+<label>Keep free for other apps<select id="reserve"><option value="3072">3 GiB</option><option value="6144">6 GiB</option><option value="8192">8 GiB</option><option value="12288">12 GiB</option></select></label>
+<p>DEE · 4 GiB worker limit · 4,096 tokens. GPU and driver memory are separate. The host chooses the device. Managed GGUF uses its own device setting and a separate context slider.</p><button id="apply">Apply limits</button></section></div></div>
+</div><output role="status" hidden></output>
+<section id="advisor87">
+<div class="top"><h3>Model fit</h3><span class="tag">Local · GGUF</span></div>
+<label>Prefer<select id="goal87"><option value="local">Installed first</option><option value="small">Least RAM</option><option value="precision">Higher quantization</option></select></label>
+<div id="snapshot87"></div><meter id="meter87" min="0" max="1" value="0" aria-label="Estimated share of available RAM"></meter>
+<details id="plan89"><summary>Compare contexts</summary>
+<label for="model89">Model to estimate</label><select id="model89"></select>
+<div id="limit89"></div>
+<table><thead><tr><th>Tokens</th><th>RAM est.</th><th>After reserve</th></tr></thead><tbody id="levels89"></tbody></table>
+<div id="why89"></div><div>Choose a token count to set the GGUF slider only. Load or reload separately. Free RAM excludes running models.</div>
+</details><div id="picks87"></div>
+<p id="route87"></p>
+<details id="memory87" open><summary>GPU memory</summary><div id="gpu87"></div></details>
+<details><summary>How estimates work</summary><p>Estimates include weights, CPU runtime and a context allowance. Start with a smaller context if memory is tight. The reserve stays separate. Current free RAM already excludes resident workers.</p><p>Installed first favours verified files with the lowest estimated RAM. Higher quantization favours Q8_0, then Q5_K_M and Q4_K_M. This does not predict answer quality.</p><p>GPU memory is informational. Managed GGUF runs on CPU. Only supported DEE devices appear in Resources. Core membership does not pool RAM.</p></details>
+</section></main><script src="workspace.js"></script><script src="architect.js"></script><script src="dashboard93.js"></script><script src="ui.js"></script><script src="fit87.js"></script><script src="panel83.js"></script></body></html>
+
+
