@@ -386,3 +386,11 @@ body.dark #hint115{border-inline-start-color:#80dbbc}
 #tria106 .top{flex-wrap:wrap;gap:.45rem} #tria106 .remember114[hidden]{display:none}
 
 #tria106 #assist127{width:auto;min-width:0;flex:none}
+
+#workflowPreview144, #workflowResult144 { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.workflowColumns144 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; }
+.workflowColumns144 label { display: block; margin: .25rem 0; }
+.workflowColumns144 .workflowConsent144 { display: flex; justify-content: flex-start; align-items: flex-start; gap: .5rem; margin: .65rem 0; }
+.workflowColumns144 textarea { margin-bottom: .35rem; }
+@media (max-width: 760px) { .workflowColumns144 { grid-template-columns: minmax(0, 1fr); } }

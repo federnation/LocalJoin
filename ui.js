@@ -66,6 +66,7 @@ $('drop80').onclick=()=>{
 }
 function draw(x){
  if(state&&state.project!==x.project){
+  document.dispatchEvent(new Event('workflow-project-changed'))
   for(const id of ['prompt','own','a','b','c'])$(id).value=''
   clearPass();$('fileStatus').textContent='';$('importFile').value=''
   $('bytes').textContent='0 / 2,048 bytes'

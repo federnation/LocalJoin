@@ -63,3 +63,13 @@ For managed GGUF, obtain the exact runtime archive expected by `native83.cjs` fr
 
 [GitHub repository licensing](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)
 
+
+## Workflow Lab
+
+Open **Jobs → Workflow Lab** after the desktop starts. Follow the [Workflow Lab guide](WORKFLOW-LAB.md) to review a draft locally or to request review on an approved Cell. The packaged LangGraph.js bundle runs locally with no additional runtime installation.
+
+To rebuild the bundle from source, run npm ci with scripts disabled and then run the build script. Review the dependency lock and notices before redistributing.
+
+    npm ci --ignore-scripts
+    node build-workflow144.cjs
+    node prepare-source.cjs

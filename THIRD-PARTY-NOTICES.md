@@ -11,3 +11,7 @@
 The TRIA source has no build dependency on the earlier external CPU provider. The project still needs an origin and rights review covering its native code and other contributed source. The FederNation logos are included for brand review pending confirmation of the rights holder’s publication approval.
 
 
+
+## Workflow Lab
+
+[Workflow Lab dependency notices](WORKFLOW-THIRD-PARTY.txt) lists the versions and license notices for the bundled LangGraph.js 1.8.2 dependency and its bundled dependencies. The release license applies to LocalJoin-owned code.

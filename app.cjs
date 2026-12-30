@@ -18,12 +18,18 @@ async function start(ticket,bridge){
  manager.security=security
  const policy=r.policy=security.policy=new (require('./policy100.cjs').Policy)(r)
  const admissionReady=policy.init()
+ let workflow144
+ const workflowControl=() => workflow144 ??= require('./workflow144.cjs').createWorkflow(
+  require('./workflow144.cjs').defaultRoot(), projects,
+  () => !closing&&!security.locked&&policy.network()&&!r.hold&&!r.gateway.child&&!lab.busy&&!r.active&&!r.configuring&&!engine.busy&&!manager.job&&!manager.worker.child&&!manager.tria?.active&&!core.pact.plan&&!core.pact.policy,
+ )
+
  const unlocked=()=>{if(security.locked)throw Error()}
  const meter102=require('./gpu102.cjs').meter()
  const live87=require('./telemetry87.cjs').telemetry()
  r.localBusy94=()=>manager.action==='ask'
  r.gpu94=()=>live87(manager).gpu
- const assets={'/dashboard93.js':'dashboard93.js','/fit87.js':'fit87.js','/flight-light.svg':'FederNation-Horizontal-Light.svg','/flight-dark.svg':'FederNation-Horizontal-Dark.svg','/panel83.js':'panel83.js','/architect.js':'architect.js','/architect.css':'architect.css','/workspace.js':'workspace.js','/':'index.html','/ui.js':'ui.js','/style.css':'style.css'}
+ const assets={'/workflow-ui144.js':'workflow-ui144.js','/dashboard93.js':'dashboard93.js','/fit87.js':'fit87.js','/flight-light.svg':'FederNation-Horizontal-Light.svg','/flight-dark.svg':'FederNation-Horizontal-Dark.svg','/panel83.js':'panel83.js','/architect.js':'architect.js','/architect.css':'architect.css','/workspace.js':'workspace.js','/':'index.html','/ui.js':'ui.js','/style.css':'style.css'}
  let address,seen=Date.now(),closing=false
  const server=http.createServer(async(req,res)=>{
   const reply=(status,x)=>res.writeHead(status,{'Content-Type':'application/json'}).end(JSON.stringify(x))
@@ -36,7 +42,7 @@ async function start(ticket,bridge){
   res.setHeader('X-Content-Type-Options','nosniff')
   if(req.headers.host!==address||closing)return reply(403,{})
   if(req.method==='GET'&&Object.hasOwn(assets,req.url)){
-   res.setHeader('Content-Type',{'/dashboard93.js':'text/javascript; charset=utf-8','/fit87.js':'text/javascript; charset=utf-8','/flight-light.svg':'image/svg+xml','/flight-dark.svg':'image/svg+xml','/panel83.js':'text/javascript; charset=utf-8','/architect.js':'text/javascript; charset=utf-8','/architect.css':'text/css','/workspace.js':'text/javascript; charset=utf-8','/':'text/html; charset=utf-8','/ui.js':'text/javascript; charset=utf-8','/style.css':'text/css'}[req.url])
+   res.setHeader('Content-Type',{'/workflow-ui144.js':'text/javascript; charset=utf-8','/dashboard93.js':'text/javascript; charset=utf-8','/fit87.js':'text/javascript; charset=utf-8','/flight-light.svg':'image/svg+xml','/flight-dark.svg':'image/svg+xml','/panel83.js':'text/javascript; charset=utf-8','/architect.js':'text/javascript; charset=utf-8','/architect.css':'text/css','/workspace.js':'text/javascript; charset=utf-8','/':'text/html; charset=utf-8','/ui.js':'text/javascript; charset=utf-8','/style.css':'text/css'}[req.url])
    return res.end(fs.readFileSync(path.join(__dirname,assets[req.url])))
   }
   if(req.method!=='POST'||req.headers.origin!=='http://'+address||req.headers['sec-fetch-site']&&req.headers['sec-fetch-site']!=='same-origin')return reply(403,{})
@@ -81,6 +87,10 @@ async function start(ticket,bridge){
     return reply(200,{ok:true})
    }
    if(['core-card','core-connect','core-publish','card','approve','card77','start77','share94','pact'].includes(q.op)||q.op==='mode'&&q.mode!=='Local')unlocked()
+   if(q.op==='workflow144'){
+    try{return reply(200,await workflowControl()(q))}
+    catch(error){return reply(200,{error:error instanceof require('./workflow144.cjs').WorkflowError?error.message:'Workflow request failed. Refresh the Lab and check local storage.'})}
+   }
    if(q.op==='cancel96'||q.op==='clear96'){
     if(q.op==='cancel96')queue96.stop(q);else queue96.clear(q)
     return reply(200,{ok:true})
@@ -236,6 +246,7 @@ async function start(ticket,bridge){
 module.exports={start}
 module.exports.open=()=>{const token=randomBytes(32).toString('hex');return start(token).then(({url,stop})=>{
  const address=url+'/#'+token
+ if(process.argv.includes('--headless')){console.log(address);return}
  const win=process.platform==='win32'
  const exe=win?path.join(process.env['ProgramFiles(x86)'],'Microsoft','Edge','Application','msedge.exe'):process.platform==='darwin'?'/usr/bin/open':'xdg-open'
  const child=require('node:child_process').spawn(exe,win?['--app='+address]:[address],{windowsHide:false,detached:true,stdio:'ignore'})

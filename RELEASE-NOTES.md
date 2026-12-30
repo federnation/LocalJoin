@@ -1,3 +1,15 @@
+# LocalJoin RC144 preview
+
+- Jobs now includes Workflow Lab, an optional, local LangGraph.js 1.8.2 workflow.
+- Start a review with a draft, approve or reject it, then explicitly run the approved review. Local checkpoints let you resume after restarting.
+- The existing routing and TRIA engine are unchanged. Network review needs a currently authorized route and the existing privacy checks.
+- If a dispatch was recorded and its outcome is unknown, the workflow reports that state and refuses to send it again automatically.
+- Windows x64 and Linux x64 archives include the desktop, native TRIA executable, source and documentation. Node.js and model weights are separate.
+
+See the [Workflow Lab guide](WORKFLOW-LAB.md), [validation report](VALIDATION-RC144.md) and [setup guide](HOW-TO.md).
+
+## Previous release
+
 # LocalJoin RC143 Preview
 
 RC143 adds adaptive CPU/GPU projection scheduling to the TRIA worker. Healthy plans use brief probes to reassess the alternate device. Sustained slowdown restarts full calibration. A follow-up with the same conversation prefix can reuse settled timing plans.

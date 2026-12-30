@@ -6,6 +6,12 @@ const {LJ_BIN:bin,LJ_LIB:lib,LJ_BASE:base,HOME:home}=process.env
 const opts=process.argv.slice(2)
 if(!bin||opts.some(v=>!['--connected','--headless','--self-test'].includes(v)))throw Error('Use start-linux.sh [--connected]')
 const online=opts.includes('--connected'),test=opts.includes('--self-test')
+const workflowDir=process.env.LOCALJOIN_WORKFLOW_HOME||home+'/.local/share/localjoin-workflow144'
+if(!test){
+ if(!require('node:path').isAbsolute(workflowDir))throw Error('Use an absolute Workflow Lab data path')
+ fs.mkdirSync(workflowDir,{recursive:true,mode:0o700})
+ if(fs.realpathSync(workflowDir)!==workflowDir||(fs.statSync(workflowDir).mode&0o077)!==0||fs.statSync(workflowDir).uid!==process.getuid())throw Error('Workflow Lab needs a private data folder')
+}
 const ticket=crypto.randomBytes(32).toString('hex')
 const dir=fs.mkdtempSync('/tmp/localjoin-'),socket=dir+'/app.sock'
 const gateway=net.createServer(client=>{
@@ -32,6 +38,7 @@ gateway.listen(0,'127.0.0.1',()=>{
  }
  for(const p of ['/etc/ld.so.cache','/etc/ssl/certs','/etc/ssl/openssl.cnf','/etc/ca-certificates','/etc/pki','/etc/localtime',...(online?['/etc/resolv.conf','/etc/hosts','/etc/nsswitch.conf']:[])])
   if(fs.existsSync(p))args.push('--ro-bind',p,p)
+ if(!test)args.push('--bind',workflowDir,'/workflow144')
  if(online)args.push('--share-net')
  if(lib){
   args.push('--ro-bind',lib,'/security/libgomp.so.1','--setenv','LOCALJOIN_GOMP','/security/libgomp.so.1')
